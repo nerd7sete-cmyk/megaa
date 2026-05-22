@@ -1,0 +1,754 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Painel Admin Magalu</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f3f4f6;
+    font-family:'Inter',sans-serif;
+    color:#111827;
+}
+
+/* HEADER */
+
+header{
+    background:#0086ff;
+    padding:20px;
+    color:#fff;
+    box-shadow:0 4px 18px rgba(0,0,0,0.08);
+}
+
+.header-content{
+    max-width:1400px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:42px;
+    font-weight:800;
+    letter-spacing:-2px;
+}
+
+.admin-badge{
+    background:rgba(255,255,255,0.18);
+    padding:12px 18px;
+    border-radius:14px;
+    font-weight:700;
+    font-size:15px;
+}
+
+/* LAYOUT */
+
+.container{
+    max-width:1400px;
+    margin:30px auto;
+    padding:0 20px;
+    display:grid;
+    grid-template-columns:420px 1fr;
+    gap:24px;
+}
+
+/* PANEL */
+
+.panel{
+    background:#fff;
+    border-radius:24px;
+    padding:24px;
+    box-shadow:0 4px 18px rgba(0,0,0,0.05);
+    height:fit-content;
+    position:sticky;
+    top:20px;
+}
+
+.panel-title{
+    font-size:28px;
+    font-weight:800;
+    margin-bottom:22px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-size:15px;
+    font-weight:700;
+    color:#374151;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    border:none;
+    outline:none;
+    background:#f3f4f6;
+    border-radius:16px;
+    padding:16px;
+    font-size:15px;
+    font-family:'Inter',sans-serif;
+}
+
+.form-group textarea{
+    min-height:120px;
+    resize:none;
+}
+
+.update-btn{
+    width:100%;
+    height:60px;
+    border:none;
+    border-radius:18px;
+    background:#0086ff;
+    color:#fff;
+    font-size:18px;
+    font-weight:800;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.update-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(0,134,255,0.2);
+}
+
+/* PREVIEW */
+
+.preview{
+    background:#fff;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 4px 18px rgba(0,0,0,0.05);
+}
+
+/* STORE HEADER */
+
+.store-header{
+    background:#0086ff;
+    padding:18px 24px;
+}
+
+.store-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.store-logo{
+    color:#fff;
+    font-size:46px;
+    font-weight:800;
+    letter-spacing:-2px;
+}
+
+.store-icons{
+    display:flex;
+    gap:18px;
+}
+
+.store-icons i{
+    color:#fff;
+    font-size:24px;
+}
+
+.search-box{
+    margin-top:18px;
+    background:#fff;
+    height:56px;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    padding:0 18px;
+    gap:12px;
+}
+
+.search-box i{
+    color:#9ca3af;
+}
+
+.search-box input{
+    width:100%;
+    border:none;
+    outline:none;
+    font-size:15px;
+}
+
+/* PRODUCT */
+
+.product-area{
+    padding:26px;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:1fr 420px;
+    gap:30px;
+}
+
+/* LEFT */
+
+.left-side{
+    background:#fff;
+}
+
+.main-image{
+    width:100%;
+    height:520px;
+    object-fit:contain;
+    border-radius:22px;
+    background:#fff;
+}
+
+.thumbnails{
+    display:flex;
+    gap:14px;
+    margin-top:20px;
+    flex-wrap:wrap;
+}
+
+.thumb{
+    width:90px;
+    height:90px;
+    border-radius:16px;
+    overflow:hidden;
+    border:2px solid #e5e7eb;
+}
+
+.thumb img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* RIGHT */
+
+.right-side{
+    background:#fff;
+}
+
+.product-title{
+    font-size:34px;
+    line-height:44px;
+    font-weight:800;
+}
+
+.product-description{
+    margin-top:16px;
+    color:#6b7280;
+    line-height:30px;
+    font-size:16px;
+}
+
+.price-area{
+    margin-top:28px;
+}
+
+.old-price{
+    color:#6b7280;
+    font-size:18px;
+    text-decoration:line-through;
+}
+
+.price{
+    margin-top:10px;
+    font-size:62px;
+    font-weight:800;
+    letter-spacing:-3px;
+}
+
+.pix{
+    margin-top:6px;
+    font-size:20px;
+    font-weight:700;
+}
+
+.buy-buttons{
+    margin-top:30px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.cart-btn{
+    width:100%;
+    height:64px;
+    border:none;
+    border-radius:18px;
+    background:#00c01a;
+    color:#fff;
+    font-size:20px;
+    font-weight:800;
+}
+
+.buy-btn{
+    width:100%;
+    height:64px;
+    border-radius:18px;
+    border:3px solid #00c01a;
+    background:#fff;
+    color:#00a91a;
+    font-size:20px;
+    font-weight:800;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:1100px){
+
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    .panel{
+        position:relative;
+    }
+
+    .product-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .logo{
+        font-size:32px;
+    }
+
+    .store-logo{
+        font-size:36px;
+    }
+
+    .main-image{
+        height:340px;
+    }
+
+    .product-title{
+        font-size:28px;
+        line-height:38px;
+    }
+
+    .price{
+        font-size:48px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="header-content">
+
+        <div class="logo">
+            Magalu Admin
+        </div>
+
+        <div class="admin-badge">
+            Painel de edição
+        </div>
+
+    </div>
+
+</header>
+
+<div class="container">
+
+    <!-- PAINEL ADMIN -->
+
+    <div class="panel">
+
+        <div class="panel-title">
+            Editar Produto
+        </div>
+
+        <div class="form-group">
+
+            <label>
+                Nome do Produto
+            </label>
+
+            <input
+            type="text"
+            id="productNameInput"
+            placeholder="Digite o nome do produto"
+            />
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+                Descrição
+            </label>
+
+            <textarea
+            id="productDescriptionInput"
+            placeholder="Digite a descrição"
+            ></textarea>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+                Preço
+            </label>
+
+            <input
+            type="text"
+            id="productPriceInput"
+            placeholder="R$ 0,00"
+            />
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+                Preço Antigo
+            </label>
+
+            <input
+            type="text"
+            id="oldPriceInput"
+            placeholder="R$ 0,00"
+            />
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+                Link Foto Principal
+            </label>
+
+            <input
+            type="text"
+            id="mainImageInput"
+            placeholder="Cole o link da imagem"
+            />
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+                Link Foto 1
+            </label>
+
+            <input
+            type="text"
+            id="thumb1Input"
+            placeholder="Cole o link da imagem"
+            />
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+                Link Foto 2
+            </label>
+
+            <input
+            type="text"
+            id="thumb2Input"
+            placeholder="Cole o link da imagem"
+            />
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+                Link Foto 3
+            </label>
+
+            <input
+            type="text"
+            id="thumb3Input"
+            placeholder="Cole o link da imagem"
+            />
+
+        </div>
+
+        <button class="update-btn" onclick="updateProduct()">
+            Atualizar Produto
+        </button>
+
+    </div>
+
+    <!-- PREVIEW -->
+
+    <div class="preview">
+
+        <div class="store-header">
+
+            <div class="store-top">
+
+                <div class="store-logo">
+                    Magalu
+                </div>
+
+                <div class="store-icons">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                    <i class="fa-regular fa-circle-user"></i>
+
+                </div>
+
+            </div>
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                type="text"
+                placeholder="Buscar produtos na Magalu"
+                />
+
+            </div>
+
+        </div>
+
+        <div class="product-area">
+
+            <div class="product-grid">
+
+                <!-- ESQUERDA -->
+
+                <div class="left-side">
+
+                    <img
+                    src="https://i.ibb.co/fVsYyTvv/Whats-App-Image-2026-05-21-at-23-15-48.jpg"
+                    class="main-image"
+                    id="previewMainImage"
+                    />
+
+                    <div class="thumbnails">
+
+                        <div class="thumb">
+
+                            <img
+                            src="https://i.ibb.co/fVsYyTvv/Whats-App-Image-2026-05-21-at-23-15-48.jpg"
+                            id="previewThumb1"
+                            />
+
+                        </div>
+
+                        <div class="thumb">
+
+                            <img
+                            src="https://i.ibb.co/fVsYyTvv/Whats-App-Image-2026-05-21-at-23-15-48.jpg"
+                            id="previewThumb2"
+                            />
+
+                        </div>
+
+                        <div class="thumb">
+
+                            <img
+                            src="https://i.ibb.co/fVsYyTvv/Whats-App-Image-2026-05-21-at-23-15-48.jpg"
+                            id="previewThumb3"
+                            />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- DIREITA -->
+
+                <div class="right-side">
+
+                    <div class="product-title" id="previewTitle">
+                        Apple iPhone 14 Pro Max Roxo 256GB
+                    </div>
+
+                    <div class="product-description" id="previewDescription">
+
+                        O iPhone 14 Pro Max entrega desempenho premium,
+                        câmera profissional e bateria de longa duração.
+
+                    </div>
+
+                    <div class="price-area">
+
+                        <div class="old-price" id="previewOldPrice">
+                            R$ 7.599,00
+                        </div>
+
+                        <div class="price" id="previewPrice">
+                            R$ 6.199
+                        </div>
+
+                        <div class="pix">
+                            no Pix
+                        </div>
+
+                    </div>
+
+                    <div class="buy-buttons">
+
+                        <button class="cart-btn">
+                            Adicionar à sacola
+                        </button>
+
+                        <button class="buy-btn">
+                            Comprar agora
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function updateProduct(){
+
+    // TÍTULO
+
+    let productName =
+    document.getElementById("productNameInput").value;
+
+    if(productName !== ""){
+
+        document.getElementById("previewTitle").innerText =
+        productName;
+
+    }
+
+    // DESCRIÇÃO
+
+    let productDescription =
+    document.getElementById("productDescriptionInput").value;
+
+    if(productDescription !== ""){
+
+        document.getElementById("previewDescription").innerText =
+        productDescription;
+
+    }
+
+    // PREÇO
+
+    let productPrice =
+    document.getElementById("productPriceInput").value;
+
+    if(productPrice !== ""){
+
+        document.getElementById("previewPrice").innerText =
+        productPrice;
+
+    }
+
+    // PREÇO ANTIGO
+
+    let oldPrice =
+    document.getElementById("oldPriceInput").value;
+
+    if(oldPrice !== ""){
+
+        document.getElementById("previewOldPrice").innerText =
+        oldPrice;
+
+    }
+
+    // FOTO PRINCIPAL
+
+    let mainImage =
+    document.getElementById("mainImageInput").value;
+
+    if(mainImage !== ""){
+
+        document.getElementById("previewMainImage").src =
+        mainImage;
+
+    }
+
+    // FOTO 1
+
+    let thumb1 =
+    document.getElementById("thumb1Input").value;
+
+    if(thumb1 !== ""){
+
+        document.getElementById("previewThumb1").src =
+        thumb1;
+
+    }
+
+    // FOTO 2
+
+    let thumb2 =
+    document.getElementById("thumb2Input").value;
+
+    if(thumb2 !== ""){
+
+        document.getElementById("previewThumb2").src =
+        thumb2;
+
+    }
+
+    // FOTO 3
+
+    let thumb3 =
+    document.getElementById("thumb3Input").value;
+
+    if(thumb3 !== ""){
+
+        document.getElementById("previewThumb3").src =
+        thumb3;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
